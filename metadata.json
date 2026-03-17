@@ -1,0 +1,7 @@
+{
+  "name": "SmartBilling POS",
+  "description": "A professional, feature-rich Point of Sale and Billing system with inventory management, real-time analytics, and barcode support.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

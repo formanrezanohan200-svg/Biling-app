@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "manager", "cashier"] },
+        "lastLogin": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["username", "fullName", "role"]
+    },
+    "CompanySettings": {
+      "title": "Company Settings",
+      "description": "Global settings for the business",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "website": { "type": "string" },
+        "taxId": { "type": "string" },
+        "currencySymbol": { "type": "string" },
+        "currencyPosition": { "type": "string" },
+        "logoUri": { "type": "string" },
+        "receiptFooter": { "type": "string" }
+      },
+      "required": ["companyName", "address", "phone", "taxId"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["name"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory items",
+      "type": "object",
+      "properties": {
+        "productCode": { "type": "string" },
+        "barcode": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "minStockLevel": { "type": "number" },
+        "unitType": { "type": "string" },
+        "taxRate": { "type": "number" },
+        "photoUri": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["productCode", "name", "purchasePrice", "sellingPrice", "stockQuantity"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Client details",
+      "type": "object",
+      "properties": {
+        "customerCode": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "loyaltyPoints": { "type": "number" },
+        "creditLimit": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Vendor details",
+      "type": "object",
+      "properties": {
+        "supplierCode": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["name", "phone"]
+    },
+    "SalesInvoice": {
+      "title": "Sales Invoice",
+      "description": "Transaction record",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["invoiceNumber", "totalAmount", "paymentMethod", "createdBy"]
+    },
+    "SaleItem": {
+      "title": "Sale Item",
+      "description": "Individual item in an invoice",
+      "type": "object",
+      "properties": {
+        "invoiceId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalPrice": { "type": "number" }
+      },
+      "required": ["invoiceId", "productId", "quantity", "unitPrice", "totalPrice"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business expenses",
+      "type": "object",
+      "properties": {
+        "expenseDate": { "type": "number" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["expenseDate", "category", "amount", "createdBy"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/settings/company": { "schema": "CompanySettings", "description": "Global settings" },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Product categories" },
+    "/products/{productId}": { "schema": "Product", "description": "Inventory products" },
+    "/customers/{customerId}": { "schema": "Customer", "description": "Client records" },
+    "/suppliers/{supplierId}": { "schema": "Supplier", "description": "Vendor records" },
+    "/sales_invoices/{invoiceId}": { "schema": "SalesInvoice", "description": "Sales records" },
+    "/sales_invoices/{invoiceId}/items/{itemId}": { "schema": "SaleItem", "description": "Items in a sale" },
+    "/expenses/{expenseId}": { "schema": "Expense", "description": "Business expenses" }
+  }
+}
